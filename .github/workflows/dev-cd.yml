@@ -1,0 +1,92 @@
+name: React Native CI/CD
+
+on:
+  push:
+    branches: [ main, dev, work ]
+
+jobs:
+  build-android:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: zulu
+          java-version: 17
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v2
+      - name: Build Android Release APK
+        run: |
+          cd android
+          ./gradlew assembleRelease --no-daemon
+      # 🔥 Firebase App Distribution
+      - name: Upload APK to Firebase App Distribution
+        uses: wzieba/Firebase-Distribution-Github-Action@v1
+        with:
+          appId: ${{ secrets.FIREBASE_APP_ID }}
+          serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          groups: testers
+          file: android/app/build/outputs/apk/release/app-release.apk
+          releaseNotes: |
+            Automated build from GitHub Actions
+            Branch: ${{ github.ref_name }}
+            Commit: ${{ github.sha }}
+      # (Optional) Keep APK in GitHub
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release
+          path: android/app/build/outputs/apk/release/app-release.apk
+
+  # test:
+    # runs-on: macos-latest
+    # steps:
+    #   - uses: actions/checkout@v3
+    #   - uses: actions/setup-node@v3
+    #     with:
+    #       node-version: 18
+    #   - name: Install dependencies
+    #     run: npm install --legacy-peer-deps
+      # - name: Run tests
+      #   run: yarn test
+  
+
+  
+      # - name: Build Android Release
+      #   run: |
+      #     cd android
+      #     ./gradlew bundleRelease
+      # - name: Upload APK
+      #   uses: actions/upload-artifact@v3
+      #   with:
+      #     name: app-release
+      #     path: android/app/build/outputs/bundle/release/app-release.aab
+  
+
+  # build-ios:
+  #   needs: test
+  #   runs-on: macos-latest
+  #   steps:
+  #     - uses: actions/checkout@v3
+  #     - uses: actions/setup-node@v3
+  #       with:
+  #         node-version: 16
+  #     - name: Install dependencies
+  #       run: yarn install
+  #     - name: Install CocoaPods
+  #       run: |
+  #         cd ios
+  #         pod install
+  #     - name: Build iOS
+  #       run: |
+  #         cd ios
+  #         xcodebuild -workspace YourApp.xcworkspace -scheme YourApp -configuration Release -sdk iphoneos -archivePath $PWD/build/YourApp.xcarchive archive

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "425133620140",
+    "project_id": "trippr-681e1",
+    "storage_bucket": "trippr-681e1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:425133620140:android:31cbda6e8d26ad3936d809",
+        "android_client_info": {
+          "package_name": "trippr.yatrra.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdyFgoDGesxUs3Or5LZN-_S4XQtYLQ554"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

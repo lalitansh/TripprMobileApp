@@ -1,0 +1,1 @@
+export const SAVE_STATES : string = "SAVE_STATES";
