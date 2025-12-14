@@ -28,24 +28,24 @@ jobs:
         run: |
           cd android
           ./gradlew assembleRelease --no-daemon
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release
+          path: android/app/build/outputs/apk/release/app-release.apk
       # 🔥 Firebase App Distribution
       - name: Upload APK to Firebase App Distribution
         uses: wzieba/Firebase-Distribution-Github-Action@v1
         with:
           appId: ${{ secrets.FIREBASE_APP_ID }}
           serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          groups: testers
-          file: android/app/build/outputs/apk/release/app-release.apk
-          releaseNotes: |
-            Automated build from GitHub Actions
-            Branch: ${{ github.ref_name }}
-            Commit: ${{ github.sha }}
+          # groups: testers
+          # file: android/app/build/outputs/apk/release/app-release.apk
+          # releaseNotes: |
+          #   Automated build from GitHub Actions
+          #   Branch: ${{ github.ref_name }}
+          #   Commit: ${{ github.sha }}
       # (Optional) Keep APK in GitHub
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-release
-          path: android/app/build/outputs/apk/release/app-release.apk
 
   # test:
     # runs-on: macos-latest
