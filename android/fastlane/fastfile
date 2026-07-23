@@ -1,0 +1,15 @@
+default_platform(:android)
+
+platform :android do
+  desc "Upload APK to Firebase App Distribution"
+
+  lane :firebase do
+    firebase_app_distribution(
+      app: ENV["FIREBASE_APP_ID"],
+      firebase_cli_token: ENV["FIREBASE_TOKEN"],
+      android_artifact_path: "app/build/outputs/apk/release/app-release.apk",
+      groups: "testers",
+      release_notes: "Build from GitHub Actions"
+    )
+  end
+end
