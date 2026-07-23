@@ -22,24 +22,24 @@ const SplashScreen = ({
   //   }, 2000);
   //   return () => clearTimeout(timer);
   // }, [navigation]);
-  useEffect(() => {
-    const checkToken = async () => {
-      try {
-        const token = await AsyncStorage.getItem('ACCESS_TOKEN');
-        setTimeout(() => {
-          if (token) {
-            navigation.replace('Tabs');
-          } else {
-            navigation.replace('MobileSignup');
-          }
-        }, 2000);
-      } catch (e) {
-        console.error('Error reading token from AsyncStorage', e);
-        navigation.replace('MobileSignup');
-      }
-    };
-    checkToken();
-  }, [navigation]);
+  // useEffect(() => {
+  //   const checkToken = async () => {
+  //     try {
+  //       const token = await AsyncStorage.getItem('ACCESS_TOKEN');
+  //       setTimeout(() => {
+  //         if (token) {
+  //           navigation.replace('Tabs');
+  //         } else {
+  //           navigation.replace('Tabs');
+  //         }
+  //       }, 2000);
+  //     } catch (e) {
+  //       console.error('Error reading token from AsyncStorage', e);
+  //       navigation.replace('MobileSignup');
+  //     }
+  //   };
+  //   checkToken();
+  // }, [navigation]);
 
   return (
     <LinearGradient
