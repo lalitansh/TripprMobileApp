@@ -33,13 +33,15 @@ jobs:
         with:
           name: app-release
           path: android/app/build/outputs/apk/release/app-release.apk
-      
-      #🔥 Firebase App Distribution
+      # 🔥 Firebase App Distribution (Uses your exact 2 secrets, no Fastlane)
       - name: Upload APK to Firebase App Distribution
+        env:
+          FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
         run: |
           npx firebase-tools appdistribution:distribute android/app/build/outputs/apk/release/app-release.apk \
-            --app ${{ secrets.FIREBASE_APP_ID }} \
-            --token ${{ secrets.FIREBASE_TOKEN }}
+            --app "$FIREBASE_APP_ID" \
+            --token "$FIREBASE_TOKEN"
       
       
       # - name: Install Fastlane
@@ -53,7 +55,7 @@ jobs:
       #     FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
       #   run: |
       #     fastlane firebase
-      #       # (Optional) Keep APK in GitHub
+
 
   # test:
     # runs-on: macos-latest
