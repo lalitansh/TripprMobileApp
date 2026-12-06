@@ -20,12 +20,22 @@ import MobileSignup from '../screens/Auth/MobileSignup';
 
 export type RootStackParamList = {
   Splash: undefined;
+  Home: undefined
   // Login: undefined;
   // Signup: undefined;
   // MobileSignup: undefined;
-  // ForgotPassword: undefined;
-  // ProfileDetails: {email?: string; password?: string}; // Optional params
-  // Tabs: undefined;
+  ForgotPassword: undefined;
+  ProfileDetails: undefined; // Optional params
+  Tabs: undefined;
+  Cars: undefined;
+  CarDetails: undefined;
+  SuccessPage: undefined;
+  HomeStays: undefined;
+  HotelDetails: undefined;
+  StayHomeScreen: undefined;
+  StayHotelDetailScreen: undefined;
+  StayHotelBookingScreen: undefined;
+  StaySearchScreen: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -36,13 +46,13 @@ const StackNavigator = () => {
       initialRouteName="Splash"
       screenOptions={{headerShown: false}}>
       <Stack.Screen name="Splash" component={SplashScreen} />
-      {/* <Stack.Screen name="Login" component={LoginScreen} />
-      <Stack.Screen name="Signup" component={SignupScreen} />
-      <Stack.Screen name="MobileSignup" component={MobileSignup} />
+      <Stack.Screen name="Home" component={Home} />
+      {/* <Stack.Screen name="Login" component={LoginScreen} /> */}
+      {/* <Stack.Screen name="Signup" component={SignupScreen} /> */}
+      {/* <Stack.Screen name="MobileSignup" component={MobileSignup} /> */}
       <Stack.Screen name="ForgotPassword" component={ForgotPassword} />
       <Stack.Screen name="ProfileDetails" component={ProfileDetails} />
       <Stack.Screen name="Tabs" component={TabNavigator} />
-      <Stack.Screen name="Home" component={Home} />
       <Stack.Screen name="Cars" component={Cars} />
       <Stack.Screen name="CarDetails" component={CarDetails} />
       <Stack.Screen name="SuccessPage" component={SuccessPage} />
@@ -57,7 +67,7 @@ const StackNavigator = () => {
         name="StayHotelBookingScreen"
         component={StayHotelBookingScreen}
       />
-      <Stack.Screen name="StaySearchScreen" component={StaySearchScreen} /> */}
+      <Stack.Screen name="StaySearchScreen" component={StaySearchScreen} />
     </Stack.Navigator>
   );
 };

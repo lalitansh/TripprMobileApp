@@ -2,7 +2,7 @@ name: React Native CI/CD
 
 on:
   push:
-    branches: [ main, dev, work ]
+    branches: [ main, dev, work, feature_location ]
 
 jobs:
   build-android:

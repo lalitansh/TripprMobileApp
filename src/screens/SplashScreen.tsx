@@ -16,12 +16,12 @@ const SplashScreen = ({
 }: {
   navigation: SplashScreenNavigationProp;
 }) => {
-  // useEffect(() => {
-  //   const timer = setTimeout(() => {
-  //     navigation.replace('Tabs');
-  //   }, 2000);
-  //   return () => clearTimeout(timer);
-  // }, [navigation]);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      navigation.replace('Tabs');
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [navigation]);
   // useEffect(() => {
   //   const checkToken = async () => {
   //     try {

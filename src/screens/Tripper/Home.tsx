@@ -43,7 +43,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { setData } from '../../constants/comman';
 import { Constants } from '../../utils/constants';
-
+const tempPhoneNumber = '8123456789';
 const Home = ({ navigation }: any) => {
   const [location, setLocation] = useState({
     latitude: 0,
@@ -658,15 +658,15 @@ const Home = ({ navigation }: any) => {
       const userString = await AsyncStorage.getItem('USER');
       const user = userString ? JSON.parse(userString) : null;
 
-      if (!user || !user.contact) {
-        Toast.show({
-          type: 'error',
-          text1: 'User information not found. Please login again.',
-          position: 'top',
-        });
-        navigation.navigate('MobileSignup');
-        return;
-      }
+      // if (!user || !user.contact) {
+      //   Toast.show({
+      //     type: 'error',
+      //     text1: 'User information not found. Please login again.',
+      //     position: 'top',
+      //   });
+      //   navigation.navigate('MobileSignup');
+      //   return;
+      // }
 
       if (selectedTab !== 'Holiday Homes') {
         const payload = {
@@ -677,7 +677,7 @@ const Home = ({ navigation }: any) => {
           start_time: selectedTime,
           end_time: selectedTimeEnd,
           passenger_count: adults,
-          contact: user.contact, // Use stored phone number
+          contact: user?.contact || tempPhoneNumber, // Use stored phone number
         };
 
         console.log('Payload:', payload);
@@ -708,7 +708,7 @@ const Home = ({ navigation }: any) => {
           check_in_date: startDate.toISOString(),
           check_out_date: startDateEnd.toISOString(),
           guest_count: adults,
-          contact: user.contact, // Use stored phone number
+          contact: user?.contact || tempPhoneNumber, // Use stored phone number
         };
 
         const response = await axiosCall.post(
@@ -823,7 +823,7 @@ const Home = ({ navigation }: any) => {
   };
 
   const handlePhoneModalSubmit = async () => {
-    if (!validatePhoneNumber(phoneNumber)) {
+    if (!validatePhoneNumber(phoneNumber || tempPhoneNumber)) {
       Alert.alert('Invalid phone number', 'Please enter a valid phone number.');
       return;
     }
@@ -838,7 +838,7 @@ const Home = ({ navigation }: any) => {
           start_time: selectedTime,
           end_time: selectedTimeEnd,
           passenger_count: adults,
-          contact: phoneNumber,
+          contact: phoneNumber || tempPhoneNumber,
         };
 
         const response = await axiosCall.post(
@@ -877,7 +877,7 @@ const Home = ({ navigation }: any) => {
           check_in_date: startDate.toISOString(),
           check_out_date: startDateEnd.toISOString(),
           guest_count: adults,
-          contact: phoneNumber,
+          contact: phoneNumber || tempPhoneNumber,
         };
         const response = await axiosCall.post(
           activeBaseURL + url.showProperties,
@@ -1736,7 +1736,7 @@ const Home = ({ navigation }: any) => {
           onRequestClose = {() => setShowPhoneModal(false)}
           text={`Kindly provide your phone number to access the ${selectedTab !== 'Holiday Homes' ? 'Car Rentals' : 'Holiday Homes'} details.`}
           ref ={phoneInputRef}
-          inputValue={phoneNumber}
+          inputValue={phoneNumber || tempPhoneNumber}
           onChangeText={handlePhoneNumberChange}
           onPress={handlePhoneModalSubmit}
           onPressCancel={() => setShowPhoneModal(false)}
